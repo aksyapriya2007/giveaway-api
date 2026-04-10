@@ -1,0 +1,93 @@
+<div class="page-container" style="max-width: 1200px;">
+  <div class="page-header">
+    <h2>My Listings</h2>
+    <p class="subtitle">Manage the items you've shared with the community.</p>
+  </div>
+
+  <div class="filters-container">
+    <div class="filter-group">
+      <div class="filter-label">CATEGORY</div>
+      <div class="filter-pills">
+        <button class="filter-pill" [class.active]="activeCategory === 'All'" (click)="filterCategory('All')">All</button>
+        <button class="filter-pill" [class.active]="activeCategory === 'Books'" (click)="filterCategory('Books')">Books</button>
+        <button class="filter-pill" [class.active]="activeCategory === 'Clothes'" (click)="filterCategory('Clothes')">Clothes</button>
+        <button class="filter-pill" [class.active]="activeCategory === 'Electronics'" (click)="filterCategory('Electronics')">Electronics</button>
+        <button class="filter-pill" [class.active]="activeCategory === 'Furniture'" (click)="filterCategory('Furniture')">Furniture</button>
+        <button class="filter-pill" [class.active]="activeCategory === 'Kitchen'" (click)="filterCategory('Kitchen')">Kitchen</button>
+        <button class="filter-pill" [class.active]="activeCategory === 'Other'" (click)="filterCategory('Other')">Other</button>
+      </div>
+    </div>
+    
+    <div class="filter-group flex-1">
+      <div class="filter-label">SEARCH</div>
+      <div class="search-wrap">
+        <input #searchInput type="text" class="search-input" placeholder="Search your listings..." (input)="onSearch($event)">
+        <button class="clear-filters-btn" (click)="clearFilters(searchInput)">Clear filters</button>
+      </div>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Fetching your listings...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-state">
+      <span class="material-symbols-rounded">error</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (!loading && !error) {
+    @if (filteredItems.length === 0) {
+      <div class="empty-state">
+        <span class="material-symbols-rounded">category</span>
+        <h3>No listings found</h3>
+        <p>You haven't posted any items yet. Start by sharing something today!</p>
+        <button class="secondary-btn" routerLink="/dynamic/post-item" style="margin-top: 15px; padding: 10px 20px; border-radius: 8px; border: none; background: rgba(255, 255, 255, 0.1); color: white; cursor: pointer;">Create First Listing</button>
+      </div>
+    }
+
+    @if (filteredItems.length > 0) {
+      <div class="browse-grid">
+        @for (item of filteredItems; track item._id || $index) {
+          <div class="custom-card">
+            <div class="card-img-wrap gallery-wrap">
+              @if (imgUrls(item).length === 0) {
+                <div class="no-img-box">
+                  <span>No image</span>
+                </div>
+              } @else {
+                @for (img of imgUrls(item); track $index) {
+                  <img [src]="img" [alt]="item.title" class="real-img gallery-img" />
+                }
+              }
+            </div>
+            
+            <div class="card-content">
+              <h3 class="card-title">{{ item.title }}</h3>
+              <span class="status-badge">{{ item.status || 'Active' }}</span>
+              
+              <p class="card-desc">{{ item.description || 'No description provided.' }}</p>
+              
+              <div class="card-meta">
+                <div class="meta-row">
+                  <span class="meta-label">Category</span>
+                  <span class="meta-val">{{ item.category?.name || item.category || 'Uncategorized' }}</span>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button class="btn-view" (click)="editItem(item)">Edit</button>
+                <button class="btn-request" (click)="deleteItem(item)">Delete</button>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,172 @@
+<div class="post-item-container">
+  <div class="header">
+    <h2>Post an Item</h2>
+    <p>Give away unused items to people nearby</p>
+  </div>
+
+  @if (successMessage) {
+    <div class="alert alert-success">
+      <span class="material-symbols-rounded">check_circle</span>
+      {{ successMessage }}
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-error">
+      <span class="material-symbols-rounded">error</span>
+      {{ errorMessage }}
+    </div>
+  }
+
+  <form class="form-card" [formGroup]="postItemForm" (ngSubmit)="onSubmit()">
+    <div class="left-column">
+      
+      <!-- Location Section -->
+      <section class="section">
+        <h3 class="section-title">
+          <span class="material-symbols-rounded icon-orange">location_on</span>
+          Pickup Location
+        </h3>
+
+        <div class="location-detected">
+          <div class="detected-text">
+            <span class="material-symbols-rounded icon-green">check_circle</span>
+            Location detected
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Pickup Address <span class="required">*</span></label>
+          <div class="address-box">
+            {{ postItemForm.get('address')?.value }}
+          </div>
+        </div>
+
+        @if (cities.length > 0) {
+          <div class="field">
+            <label>City <span class="required">*</span></label>
+            <div class="select-wrapper">
+              <select formControlName="cityId">
+                <option value="" disabled selected>Select City</option>
+                @for (city of cities; track city._id || city.id || city.name || city) {
+                  <option [value]="city._id || city.id || city.name || city">{{ city.name || city }}</option>
+                }
+              </select>
+            </div>
+            @if (postItemForm.get('cityId')?.invalid && postItemForm.get('cityId')?.touched) {
+              <span class="field-error">City is required</span>
+            }
+          </div>
+        }
+
+        @if (cities.length === 0) {
+          <!-- Hidden city field with a default value when no cities from API -->
+          <input type="hidden" formControlName="cityId" value="" />
+        }
+      </section>
+
+      <!-- Photos Section -->
+      <section class="section photo-section">
+        <div class="section-header">
+          <h3 class="section-title">
+            <span class="material-symbols-rounded icon-orange">image</span>
+            Photos
+          </h3>
+          <span class="min-max">min 1 · max 3</span>
+        </div>
+
+        <div class="photo-boxes">
+          <!-- Hidden File Input -->
+          <input type="file" #fileInput (change)="onFileSelected($event)" accept=".jpg,.jpeg,.png,.webp" style="display: none;" />
+          
+          @if (uploadedImages.length < 3) {
+            <button class="photo-box" type="button" (click)="fileInput.click()">
+              <span class="material-symbols-rounded">photo_camera</span>
+              Add Photo
+            </button>
+          }
+          
+          @for (img of uploadedImages; track $index) {
+            <div class="photo-box uploaded">
+              <span class="material-symbols-rounded" style="color: #10b981;">check_circle</span>
+              <span class="photo-label">Photo {{ $index + 1 }}</span>
+              <button type="button" class="remove-photo" (click)="removeImage($index)">
+                <span class="material-symbols-rounded">close</span>
+              </button>
+            </div>
+          }
+          
+        </div>
+        <div class="photo-hint">
+          <span class="material-symbols-rounded">info</span>
+          JPEG · PNG · WebP · Max 5MB &nbsp;({{ uploadedImages.length }}/3 uploaded)
+        </div>
+      </section>
+
+    </div>
+    
+    <div class="right-column">
+      
+      <section class="section">
+        <h3 class="section-title">
+          <span class="material-symbols-rounded icon-orange">sell</span>
+          Item Details
+        </h3>
+
+        <div class="field">
+          <label>Title <span class="required">*</span></label>
+          <input type="text" formControlName="title" placeholder="What are you giving away?" />
+          @if (postItemForm.get('title')?.invalid && postItemForm.get('title')?.touched) {
+            <span class="field-error">Title is required</span>
+          }
+          <div class="char-count">{{ postItemForm.get('title')?.value?.length || 0 }}/150</div>
+        </div>
+
+        <div class="field">
+          <label>Description (optional)</label>
+          <textarea formControlName="description" placeholder="Condition, color, size,&#10;any defects..." rows="5"></textarea>
+          <div class="char-count">{{ postItemForm.get('description')?.value?.length || 0 }}/500</div>
+        </div>
+
+        <div class="row">
+          <div class="field half">
+            <label>Category <span class="required">*</span></label>
+            <div class="select-wrapper">
+              <select formControlName="categoryId">
+                <option value="" disabled selected>Select</option>
+                @for (cat of categories; track cat._id || cat.id || cat.name || cat) {
+                  <option [value]="cat._id || cat.id || cat.name || cat">{{ cat.name || cat }}</option>
+                }
+              </select>
+            </div>
+            @if (postItemForm.get('categoryId')?.invalid && postItemForm.get('categoryId')?.touched) {
+              <span class="field-error">Required</span>
+            }
+          </div>
+          
+          <div class="field half">
+            <label>Condition <span class="required">*</span></label>
+            <div class="select-wrapper">
+              <select formControlName="conditionId">
+                <option value="" disabled selected>Select</option>
+                @for (cond of conditions; track cond._id || cond.id || cond.name || cond) {
+                  <option [value]="cond._id || cond.id || cond.name || cond">{{ cond.name || cond }}</option>
+                }
+              </select>
+            </div>
+            @if (postItemForm.get('conditionId')?.invalid && postItemForm.get('conditionId')?.touched) {
+              <span class="field-error">Required</span>
+            }
+          </div>
+        </div>
+
+        <button class="submit-btn" type="submit" [disabled]="isSubmitting">
+          <span class="material-symbols-rounded">redeem</span>
+          {{ isSubmitting ? 'Posting...' : 'Post Item for Free' }}
+        </button>
+
+      </section>
+    </div>
+
+  </form>
+</div>

@@ -1,0 +1,104 @@
+<section class="auth-shell">
+  <div class="auth-layout">
+    <main class="panel-wrap">
+      @if (currentStep === 'register') {
+      <div class="card">
+        <p class="eyebrow">Step 1</p>
+        <h2>Register Form</h2>
+        <p class="subtext">Create your account first. After success, we will ask for OTP.</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="form-grid">
+          <label>
+            <span>Name</span>
+            <input id="name" name="name" type="text" formControlName="name" placeholder="Enter your name" autocomplete="name" />
+          </label>
+
+          <label>
+            <span>Username</span>
+            <input id="userName" name="username" type="text" formControlName="userName" placeholder="Choose a username" autocomplete="username" />
+          </label>
+
+          <label>
+            <span>Mobile</span>
+            <input id="mobile" name="mobile" type="tel" formControlName="mobile" placeholder="Enter your mobile number" autocomplete="tel" />
+          </label>
+
+          <label>
+            <span>Email</span>
+            <input id="email" name="email" type="email" formControlName="email" placeholder="Enter your email" autocomplete="email" />
+          </label>
+
+          <label>
+            <span>Password</span>
+            <input id="password" name="password" type="password" formControlName="password" placeholder="Minimum 8 characters" autocomplete="new-password" />
+          </label>
+
+          <label>
+            <span>Confirm Password</span>
+            <input id="confirmPassword" name="confirmPassword" type="password" formControlName="confirmPassword"
+              placeholder="Re-enter your password" autocomplete="new-password" />
+          </label>
+
+          <button type="submit" [disabled]="isSubmitting" class="primary-btn">
+            {{ isSubmitting ? 'Submitting...' : 'Register' }}
+          </button>
+        </form>
+      </div>
+      }
+
+      @if (currentStep === 'otp') {
+      <div class="card otp-card">
+        <p class="eyebrow">Step 2</p>
+        <h2>Verify OTP</h2>
+        <p class="subtext">
+          Enter the OTP sent to <strong>{{ registeredMobile }}</strong>.
+        </p>
+
+        <form [formGroup]="otpForm" (ngSubmit)="onVerifyOtp()" class="otp-form">
+          <label>
+            <span>OTP</span>
+            <input type="text" name="otp" formControlName="otp" placeholder="Enter OTP" autocomplete="one-time-code" />
+          </label>
+
+          <button type="submit" [disabled]="isSubmitting" class="primary-btn">
+            {{ isSubmitting ? 'Verifying...' : 'Verify OTP' }}
+          </button>
+        </form>
+
+        <div class="action-row">
+          <button type="button" class="secondary" [disabled]="isResendingOtp" (click)="onResendOtp()">
+            {{ isResendingOtp ? 'Resending...' : 'Resend OTP' }}
+          </button>
+
+          <button type="button" class="ghost" (click)="goBackToRegister()">Back to Register</button>
+        </div>
+      </div>
+      }
+
+      @if (currentStep === 'success') {
+      <div class="card success-card">
+        <p class="eyebrow">Completed</p>
+        <h2>Registration Successful</h2>
+        <p class="subtext">
+          OTP verified successfully. Request details are sent only in the API payload and are not
+          shown in this UI.
+        </p>
+
+        <div class="success-panel">
+          <div class="success-badge">Account Active</div>
+          <h3>Welcome to GiveAway</h3>
+          <p>Your account verification is completed successfully.</p>
+        </div>
+      </div>
+      }
+
+      @if (errorMessage) {
+      <p class="message error">{{ errorMessage }}</p>
+      }
+
+      @if (successMessage) {
+      <p class="message success">{{ successMessage }}</p>
+      }
+    </main>
+  </div>
+</section>

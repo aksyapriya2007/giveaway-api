@@ -1,0 +1,93 @@
+<div class="dashboard-wrapper">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h2>Welcome to your Dashboard</h2>
+      <p class="subtitle">Here is a quick overview of your account activity.</p>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading your statistics...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-state">
+      <span class="material-symbols-rounded">error</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (!loading && !error) {
+    <div class="stats-grid">
+      <!-- Listings -->
+      <div class="stat-card modern-card">
+        <div class="stat-icon-wrapper listings-icon">
+          <span class="material-symbols-rounded">inventory_2</span>
+        </div>
+        <div class="stat-info">
+          <h3>{{ listingsCount }}</h3>
+          <p>My Listings</p>
+        </div>
+        <a routerLink="/dynamic/my-listings" class="stat-link">View all <span class="material-symbols-rounded">arrow_forward</span></a>
+      </div>
+
+      <!-- Requests -->
+      <div class="stat-card modern-card">
+        <div class="stat-icon-wrapper requests-icon">
+          <span class="material-symbols-rounded">front_hand</span>
+        </div>
+        <div class="stat-info">
+          <h3>{{ requestsCount }}</h3>
+          <p>My Requests</p>
+        </div>
+        <a routerLink="/dynamic/my-requests" class="stat-link">View all <span class="material-symbols-rounded">arrow_forward</span></a>
+      </div>
+
+      <!-- Inbox -->
+      <div class="stat-card modern-card">
+        <div class="stat-icon-wrapper inbox-icon">
+          <span class="material-symbols-rounded">inbox</span>
+        </div>
+        <div class="stat-info">
+          <h3>{{ inboxCount }}</h3>
+          <p>Inbox Messages</p>
+        </div>
+        <a routerLink="/dynamic/inbox" class="stat-link">View all <span class="material-symbols-rounded">arrow_forward</span></a>
+      </div>
+
+      <!-- Notifications -->
+      <div class="stat-card modern-card">
+        <div class="stat-icon-wrapper notif-icon-wrap">
+          <span class="material-symbols-rounded">notifications</span>
+        </div>
+        <div class="stat-info">
+          <h3>{{ notificationsCount }}</h3>
+          <p>Notifications</p>
+        </div>
+        <a routerLink="/dynamic/notifications" class="stat-link">View all <span class="material-symbols-rounded">arrow_forward</span></a>
+      </div>
+    </div>
+
+    <!-- API Data Rendering Section -->
+    <div class="data-section">
+      <h3>Live API Responses</h3>
+      
+      <div class="api-tabs">
+        <button class="api-tab" [class.active]="activeTab === 'listings'" (click)="setTab('listings')">My Listings Data</button>
+        <button class="api-tab" [class.active]="activeTab === 'requests'" (click)="setTab('requests')">My Requests Data</button>
+        <button class="api-tab" [class.active]="activeTab === 'inbox'" (click)="setTab('inbox')">Inbox Data</button>
+        <button class="api-tab" [class.active]="activeTab === 'notifications'" (click)="setTab('notifications')">Notifications Data</button>
+      </div>
+
+      <div class="api-response-block">
+        <pre *ngIf="activeTab === 'listings'">{{ rawData.listings | json }}</pre>
+        <pre *ngIf="activeTab === 'requests'">{{ rawData.requests | json }}</pre>
+        <pre *ngIf="activeTab === 'inbox'">{{ rawData.inbox | json }}</pre>
+        <pre *ngIf="activeTab === 'notifications'">{{ rawData.notifications | json }}</pre>
+      </div>
+    </div>
+  }
+</div>

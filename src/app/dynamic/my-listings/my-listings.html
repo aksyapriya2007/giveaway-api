@@ -1,0 +1,104 @@
+<div class="page-container" style="max-width: 1200px;">
+  <div class="page-header">
+    <h2>My Listings</h2>
+    <p class="subtitle">Manage the items you have shared with the community.</p>
+    <a class="primary-btn" routerLink="/dynamic/post-item">
+      <span class="material-symbols-rounded">add</span> New Listing
+    </a>
+  </div>
+
+  <div class="filters-container">
+    <div class="filter-group">
+      <div class="filter-label">CATEGORY</div>
+      <div class="filter-pills">
+        <button class="filter-pill active">All</button>
+        <button class="filter-pill">Books</button>
+        <button class="filter-pill">Clothes</button>
+        <button class="filter-pill">Electronics</button>
+        <button class="filter-pill">Furniture</button>
+        <button class="filter-pill">Kitchen</button>
+        <button class="filter-pill">Other</button>
+      </div>
+    </div>
+    
+    <div class="filter-group flex-1">
+      <div class="filter-label">SEARCH</div>
+      <div class="search-wrap">
+        <input type="text" class="search-input" placeholder="Search your listings...">
+        <button class="clear-filters-btn">Clear filters</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="results-text">
+    Showing {{ items.length }} of {{ total }} listings.
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Fetching your listings...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-state">
+      <span class="material-symbols-rounded">error</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (!loading && !error && items.length === 0) {
+    <div class="empty-state">
+      <span class="material-symbols-rounded">category</span>
+      <h3>No Listings Found</h3>
+      <p>You haven't posted any items yet. Start sharing something today!</p>
+      <a class="secondary-btn" routerLink="/dynamic/post-item">Create First Listing</a>
+    </div>
+  }
+
+  @if (!loading && !error && items.length > 0) {
+    <div class="browse-grid">
+      @for (item of items; track item._id || $index) {
+        <div class="custom-card">
+          <div class="card-img-wrap">
+            @if (imgUrl(item) === 'https://placehold.co/300x180?text=No+Image' || !imgUrl(item)) {
+              <div class="no-img-box">
+                <span>No image</span>
+              </div>
+            } @else {
+              <img [src]="imgUrl(item)" [alt]="item.title" class="real-img" />
+            }
+          </div>
+          
+          <div class="card-content">
+            <h3 class="card-title">{{ item.title }}</h3>
+            <span class="status-badge" [class]="getStatusClass(item.status)">{{ item.status || 'Active' }}</span>
+            
+            <p class="card-desc">{{ item.description || 'No description provided for this item.' }}</p>
+            
+            <div class="card-meta">
+              <div class="meta-row">
+                <span class="meta-label">Category</span>
+                <span class="meta-val">{{ item.category?.name || item.category || 'Uncategorized' }}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Views</span>
+                <span class="meta-val">{{ item.views || 0 }}</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">Requests</span>
+                <span class="meta-val">{{ item.requestsCount || 0 }}</span>
+              </div>
+            </div>
+            
+            <div class="card-actions">
+              <button class="btn-view" routerLink="/dynamic/browse-items">View Details</button>
+              <button class="btn-request" routerLink="/dynamic/my-listing">Manage</button>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

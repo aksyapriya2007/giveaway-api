@@ -1,0 +1,51 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Inbox</h2>
+    <p class="subtitle">Requests other users have made for your items.</p>
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading inbox...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-state">
+      <span class="material-symbols-rounded">error</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (!loading && !error && requests.length === 0) {
+    <div class="empty-state">
+      <span class="material-symbols-rounded">inbox</span>
+      <h3>Your Inbox is Empty</h3>
+      <p>No one has requested your items yet. Keep sharing!</p>
+    </div>
+  }
+
+  @if (!loading && !error && requests.length > 0) {
+    <div class="request-list">
+      @for (req of requests; track req._id || $index) {
+        <div class="request-card">
+          <div class="req-avatar">
+            <span class="material-symbols-rounded">person</span>
+          </div>
+          <div class="req-body">
+            <p class="req-user">{{ req.requester?.name || req.requestedBy?.name || 'Someone' }}</p>
+            <p class="req-item">Requested: <strong>{{ req.item?.title || req.itemTitle || 'Item' }}</strong></p>
+            @if (req.message) {
+              <p class="req-msg">"{{ req.message }}"</p>
+            }
+            <span class="req-time">{{ req.createdAt | date:'medium' }}</span>
+          </div>
+          <span class="status-chip" [class]="'chip-' + (req.status || 'pending')">
+            {{ req.status || 'Pending' }}
+          </span>
+        </div>
+      }
+    </div>
+  }
+</div>

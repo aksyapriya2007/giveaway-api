@@ -1,0 +1,56 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Notifications</h2>
+    <p class="subtitle">
+      @if (unreadCount > 0) {
+        You have <strong>{{ unreadCount }}</strong> unread notification{{ unreadCount !== 1 ? 's' : '' }}
+      } @else {
+        All caught up!
+      }
+    </p>
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading notifications...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-state">
+      <span class="material-symbols-rounded">error</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (!loading && !error && notifications.length === 0) {
+    <div class="empty-state">
+      <span class="material-symbols-rounded">notifications_off</span>
+      <h3>No Notifications</h3>
+      <p>You're all caught up. Check back later for updates.</p>
+    </div>
+  }
+
+  @if (!loading && !error && notifications.length > 0) {
+    <div class="notification-list">
+      @for (item of notifications; track item._id || $index) {
+        <div class="notification-card" [class.unread]="!item.isRead">
+          <div class="notif-icon">
+            <span class="material-symbols-rounded">notifications</span>
+          </div>
+          <div class="notif-body">
+            <p class="notif-title">{{ item.title || item.message || 'Notification' }}</p>
+            @if (item.body || item.description) {
+              <p class="notif-desc">{{ item.body || item.description }}</p>
+            }
+            <span class="notif-time">{{ item.createdAt | date:'medium' }}</span>
+          </div>
+          @if (!item.isRead) {
+            <span class="unread-dot"></span>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

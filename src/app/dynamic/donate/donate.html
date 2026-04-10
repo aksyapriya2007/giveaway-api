@@ -1,0 +1,54 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>Donate</h2>
+    <p class="subtitle">Give away items and help your community. Select a category to get started.</p>
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading donation info...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-state">
+      <span class="material-symbols-rounded">error</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (!loading && !error) {
+    <div class="donate-hero">
+      <span class="material-symbols-rounded donate-icon">volunteer_activism</span>
+      <h3>Ready to Give Back?</h3>
+      <p>Share items you no longer need with people who can use them.</p>
+    </div>
+
+    @if (categories.length > 0) {
+      <h3 class="section-title">Item Categories</h3>
+      <div class="tags-grid">
+        @for (cat of categories; track cat._id || $index) {
+          <span class="tag-chip">{{ cat.name || cat }}</span>
+        }
+      </div>
+    }
+
+    @if (conditions.length > 0) {
+      <h3 class="section-title">Item Conditions</h3>
+      <div class="tags-grid">
+        @for (cond of conditions; track cond._id || $index) {
+          <span class="tag-chip tag-chip-secondary">{{ cond.name || cond }}</span>
+        }
+      </div>
+    }
+
+    @if (categories.length === 0 && conditions.length === 0) {
+      <div class="empty-state">
+        <span class="material-symbols-rounded">info</span>
+        <h3>Config Unavailable</h3>
+        <p>Donation configuration could not be loaded at this time.</p>
+      </div>
+    }
+  }
+</div>

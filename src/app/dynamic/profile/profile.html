@@ -1,0 +1,55 @@
+<div class="page-container">
+  <div class="page-header">
+    <h2>My Profile</h2>
+    <p class="subtitle">Your account information and settings.</p>
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Loading profile...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-state">
+      <span class="material-symbols-rounded">error</span>
+      <p>{{ error }}</p>
+    </div>
+  }
+
+  @if (!loading && !error && profile) {
+    <div class="profile-card">
+      <div class="profile-avatar">
+        @if (profile.avatar || profile.profilePicture) {
+          <img [src]="profile.avatar || profile.profilePicture" alt="Profile Picture" />
+        } @else {
+          <span class="material-symbols-rounded avatar-icon">account_circle</span>
+        }
+      </div>
+      <div class="profile-details">
+        <h3>{{ profile.name || profile.fullName || 'User' }}</h3>
+        @if (profile.email) {
+          <p><span class="material-symbols-rounded">mail</span> {{ profile.email }}</p>
+        }
+        @if (profile.mobile || profile.phone) {
+          <p><span class="material-symbols-rounded">phone</span> {{ profile.mobile || profile.phone }}</p>
+        }
+        @if (profile.address) {
+          <p><span class="material-symbols-rounded">location_on</span> {{ profile.address }}</p>
+        }
+        @if (profile.createdAt) {
+          <p class="joined-date">Member since {{ profile.createdAt | date:'MMMM yyyy' }}</p>
+        }
+      </div>
+    </div>
+  }
+
+  @if (!loading && !error && !profile) {
+    <div class="empty-state">
+      <span class="material-symbols-rounded">person_off</span>
+      <h3>Profile Unavailable</h3>
+      <p>Could not load your profile at this time.</p>
+    </div>
+  }
+</div>

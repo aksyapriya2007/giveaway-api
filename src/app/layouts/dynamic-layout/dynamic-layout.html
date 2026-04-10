@@ -1,0 +1,76 @@
+<div class="dashboard-layout" [class.sidebar-collapsed]="!sidebarOpen">
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="sidebar-header">
+      <h1 class="logo">Give<span>Away</span></h1>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a routerLink="/dynamic/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        <span class="material-symbols-rounded">home</span>
+        Dashboard
+      </a>
+      <a routerLink="/dynamic/browse-items" routerLinkActive="active">
+        <span class="material-symbols-rounded">search</span>
+        Browse Items
+      </a>
+      <a routerLink="/dynamic/post-item" routerLinkActive="active">
+        <span class="material-symbols-rounded">add_circle</span>
+        Post Item
+      </a>
+      <a routerLink="/dynamic/my-listing" routerLinkActive="active">
+        <span class="material-symbols-rounded">inventory_2</span>
+        My Listings
+      </a>
+      <a routerLink="/dynamic/my-requests" routerLinkActive="active">
+        <span class="material-symbols-rounded">shopping_bag</span>
+        My Requests
+      </a>
+      <a routerLink="/dynamic/inbox" routerLinkActive="active">
+        <span class="material-symbols-rounded">inbox</span>
+        Inbox
+      </a>
+      <a routerLink="/dynamic/notifications" routerLinkActive="active">
+        <span class="material-symbols-rounded">notifications</span>
+        Notifications
+      </a>
+      <a routerLink="/dynamic/profile" routerLinkActive="active">
+        <span class="material-symbols-rounded">person</span>
+        Profile
+      </a>
+      <a routerLink="/dynamic/donate" routerLinkActive="active" class="donate-link">
+        <span class="material-symbols-rounded">favorite</span>
+        Donate
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="logout-button" (click)="logout()">
+        <span class="material-symbols-rounded">logout</span>
+        Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" (click)="toggleSidebar()" title="Toggle sidebar">
+          <span class="material-symbols-rounded">menu</span>
+        </button>
+        <span class="page-title">GiveAway Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <a class="icon-button" routerLink="/dynamic/notifications" title="Notifications">
+          <span class="material-symbols-rounded">notifications</span>
+        </a>
+        <a class="avatar" routerLink="/dynamic/profile" title="Profile">
+          <span>A</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="content-scrollable">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

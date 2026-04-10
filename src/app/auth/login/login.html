@@ -1,0 +1,31 @@
+<section class="login-shell">
+    <div class="login-card">
+        <p class="eyebrow">Login</p>
+        <h2>Welcome Back</h2>
+        <p class="subtext">Your mobile number and password from registration are prefilled here.</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form">
+            <label>
+                <span>Mobile</span>
+                <input id="mobile" name="username" type="text" formControlName="mobile" placeholder="Enter mobile number" autocomplete="username" />
+            </label>
+
+            <label>
+                <span>Password</span>
+                <input id="password" name="password" type="password" formControlName="password" placeholder="Enter password" autocomplete="current-password" />
+            </label>
+
+            <button type="submit" [disabled]="isSubmitting">
+                {{ isSubmitting ? 'Logging in...' : 'Login' }}
+            </button>
+        </form>
+
+        @if (errorMessage) {
+        <p class="message error">{{ errorMessage }}</p>
+        }
+
+        @if (successMessage) {
+        <p class="message success">{{ successMessage }}</p>
+        }
+    </div>
+</section>
